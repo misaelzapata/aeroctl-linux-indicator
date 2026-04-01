@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv
+          bash scripts/install-system-deps.sh
+
+      - name: Create build environment
+        run: |
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install build pyinstaller
+
+      - name: Verify GTK and AppIndicator imports
+        run: |
+          .venv/bin/python - <<'PY'
+          import gi
+
+          gi.require_version("Gtk", "3.0")
+          from gi.repository import Gtk  # noqa: F401
+
+          try:
+              gi.require_version("AyatanaAppIndicator3", "0.1")
+              from gi.repository import AyatanaAppIndicator3  # noqa: F401
+          except ValueError:
+              gi.require_version("AppIndicator3", "0.1")
+              from gi.repository import AppIndicator3  # noqa: F401
+          PY
+
+      - name: Build Python distributions
+        run: .venv/bin/python -m build
+
+      - name: Compile sources
+        run: .venv/bin/python -m compileall src
+
+      - name: Build binary artifacts
+        run: PYTHON_BIN=.venv/bin/python bash scripts/build-binaries.sh
+
+      - name: Smoke test CLI binary
+        run: ./dist/aeroctl-kbd-linux-$(uname -m) --help
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeroctl-linux-indicator-artifacts
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/aeroctl-kbd-linux-*
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/aeroctl-kbd-linux-*

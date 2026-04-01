@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeroctl-linux-indicator"
+version = "0.1.0"
+description = "CLI and GNOME AppIndicator tray for Gigabyte Aero keyboard RGB control on Linux"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Misael"}]
+keywords = ["gigabyte", "linux", "rgb", "keyboard", "gtk", "appindicator"]
+classifiers = [
+    "Environment :: Console",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Hardware",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+build = ["build>=1.2", "pyinstaller>=6.0"]
+
+[project.scripts]
+aeroctl-kbd = "aeroctl_linux_indicator.cli:main"
+aeroctl-kbd-tray = "aeroctl_linux_indicator.tray:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
