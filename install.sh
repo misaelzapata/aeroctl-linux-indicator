@@ -65,6 +65,8 @@ echo "- Tray: $INSTALL_DIR/aeroctl-kbd-tray/aeroctl-kbd-tray"
 echo ""
 echo "Please make sure $INSTALL_DIR is in your PATH."
 echo "The indicator will start automatically upon your next login."
-echo "You can start the indicator right now by running:"
-echo "  $INSTALL_DIR/aeroctl-kbd-tray/aeroctl-kbd-tray &"
+echo "Starting the indicator for the current session..."
 echo "========================================================"
+
+# Launch the tray app in the background, detaching it from the terminal
+nohup "$INSTALL_DIR/aeroctl-kbd-tray/aeroctl-kbd-tray" >/dev/null 2>&1 &
