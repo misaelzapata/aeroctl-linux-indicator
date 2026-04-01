@@ -24,17 +24,15 @@ STATE_FILE = Path.home() / ".cache" / "aeroctl-kbd-state.json"
 
 PRESET_EFFECTS = [
     "static", "breathing", "wave", "fade", "marquee",
-    "ripple", "flash", "neon", "rainbow", "raindrop",
-    "circle", "hedge", "rotate",
+    "flash", "raindrop",
 ]
 
 PRESET_COLORS = ["red", "green", "yellow", "blue", "orange", "purple", "white", "random"]
 
 EFFECT_LABELS = {
     "static": "Static", "breathing": "Breathing", "wave": "Wave",
-    "fade": "Fade", "marquee": "Marquee", "ripple": "Ripple",
-    "flash": "Flash", "neon": "Neon", "rainbow": "Rainbow",
-    "raindrop": "Raindrop", "circle": "Circle", "hedge": "Hedge", "rotate": "Rotate",
+    "fade": "Fade", "marquee": "Marquee", "flash": "Flash",
+    "raindrop": "Raindrop",
 }
 
 COLOR_LABELS = {
