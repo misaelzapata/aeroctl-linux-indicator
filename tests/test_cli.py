@@ -63,3 +63,59 @@ def test_cli_all_commands(mock_kb_class):
     # test raw get
     with patch.object(sys, "argv", ["aeroctl-kbd", "raw", "get", "0x80"]):
         assert main() == 0
+
+@patch("aeroctl_linux_indicator.cli.AeroKeyboardRGB")
+def test_cli_missing_branches(mock_kb):
+    mock_dev = mock_kb.return_value
+    mock_dev.__enter__.return_value = mock_dev
+    
+    # keyboard-mode set
+    with patch.object(sys, "argv", ["aeroctl-kbd", "keyboard-mode", "set", "1"]):
+        assert main() == 0
+
+    # keyboard-mode get
+    mock_dev.get_keyboard_mode.return_value = {"mode": 1}
+    with patch.object(sys, "argv", ["aeroctl-kbd", "keyboard-mode", "get"]):
+        assert main() == 0
+
+    # raw set
+    with patch.object(sys, "argv", ["aeroctl-kbd", "raw", "set", "0x80", "1", "2"]):
+        assert main() == 0
+        
+    # off logic when brightness is 0 to avoid save state path
+    mock_dev.get_effect.return_value = {"effect": 3, "color": 1, "brightness": 0, "speed": 1, "direction": 0}
+    with patch.object(sys, "argv", ["aeroctl-kbd", "off"]):
+        assert main() == 0
+        
+    # on logic without state
+    with patch("aeroctl_linux_indicator.cli._load_state", return_value=None):
+        with patch.object(sys, "argv", ["aeroctl-kbd", "on"]):
+            assert main() == 0
+
+@patch("aeroctl_linux_indicator.cli.AeroKeyboardRGB")
+def test_cli_missing_branches(mock_kb):
+    mock_dev = mock_kb.return_value
+    mock_dev.__enter__.return_value = mock_dev
+    
+    # keyboard-mode set
+    with patch.object(sys, "argv", ["aeroctl-kbd", "keyboard-mode", "set", "1"]):
+        assert main() == 0
+
+    # keyboard-mode get
+    mock_dev.get_keyboard_mode.return_value = {"mode": 1}
+    with patch.object(sys, "argv", ["aeroctl-kbd", "keyboard-mode", "get"]):
+        assert main() == 0
+
+    # raw set
+    with patch.object(sys, "argv", ["aeroctl-kbd", "raw", "set", "0x80", "1", "2"]):
+        assert main() == 0
+        
+    # off logic when brightness is 0 to avoid save state path
+    mock_dev.get_effect.return_value = {"effect": 3, "color": 1, "brightness": 0, "speed": 1, "direction": 0}
+    with patch.object(sys, "argv", ["aeroctl-kbd", "off"]):
+        assert main() == 0
+        
+    # on logic without state
+    with patch("aeroctl_linux_indicator.cli._load_state", return_value=None):
+        with patch.object(sys, "argv", ["aeroctl-kbd", "on"]):
+            assert main() == 0
