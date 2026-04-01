@@ -15,6 +15,8 @@ Command-line and GNOME AppIndicator tools for controlling the RGB keyboard on Gi
 * **GIGABYTE AERO X16 2WH** (Aero 16)
 * *(Feel free to open a pull request to add your model if it works on your machine!)*
 
+**Hardware Limitations Note:** Newer Gigabyte Aero models (like 12th-gen Aero 16) dropped native hardware support for advanced RGB effects (such as Ripple, Neon, Rainbow, or Per-key RGB mapping) over the USB HID protocol. These effects are now rendered via proprietary Windows software (Gigabyte Control Center). This tool only exposes the effects that your keyboard hardware natively accepts (`Static`, `Breathing`, `Wave`, `Fade`, `Marquee`, `Flash`, `Raindrop`).
+
 ### Features
 
 * **CLI Tool (`aeroctl-kbd`)**: Full terminal control for RGB profiles, brightness, speed, directions, firmware queries, and power toggles.
@@ -95,6 +97,8 @@ Herramientas de línea de comandos e indicador de GNOME (AppIndicator) para cont
 ### Modelos Probados
 * **GIGABYTE AERO X16 2WH** (Aero 16)
 * *(¡Sientete libre de abrir un Pull Request para agregar tu modelo si te funciona!)*
+
+**Nota de Limitaciones del Hardware:** Los modelos más recientes de Gigabyte Aero (como las Aero 16 de 12va generación) eliminaron el soporte nativo por hardware para efectos RGB avanzados (como Ripple, Neón, Arcoíris o mapeo RGB tecla por tecla) a través del protocolo USB HID. Estos efectos avanzados ahora son reproducidos mediante renderizado de software privativo en Windows (Gigabyte Control Center). Esta aplicación enumera los efectos que sí acepta nativamente el controlador del teclado (`Static`, `Breathing`, `Wave`, `Fade`, `Marquee`, `Flash`, `Raindrop`).
 
 ### Características
 
