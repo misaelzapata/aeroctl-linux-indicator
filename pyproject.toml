@@ -24,6 +24,7 @@ dependencies = []
 
 [project.optional-dependencies]
 build = ["build>=1.2", "pyinstaller>=6.0"]
+test = ["pytest>=7.0", "pytest-mock", "pytest-cov"]
 
 [project.scripts]
 aeroctl-kbd = "aeroctl_linux_indicator.cli:main"
