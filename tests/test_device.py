@@ -38,3 +38,41 @@ def test_device_basic(mock_glob, mock_fcntl, mock_os):
                     
                     kb.close()
                     assert kb._fd is None
+
+@patch("aeroctl_linux_indicator.device.os")
+@patch("aeroctl_linux_indicator.device.fcntl")
+def test_device_functions(mock_fcntl, mock_os):
+    from aeroctl_linux_indicator.device import AeroKeyboardRGB
+    
+    kb = AeroKeyboardRGB()
+    kb._fd = 1
+    
+    # firmware
+    mock_fcntl.ioctl.return_value = 0
+    with patch.object(kb, "_get_feature", return_value=[0x80, 0, 1, 2, 0, 0, 0, 0, 0]):
+        assert kb.get_firmware_version() == "1.2"
+        
+    with patch.object(kb, "_get_feature", return_value=[0x80, 0, 1, 15, 0, 0, 0, 0, 0]):
+        assert kb.get_firmware_version() == "1.1.5"
+
+    # effect IO
+    with patch.object(kb, "_get_feature", return_value=[0, 0, 0, 5, 2, 100, 1, 0, 0]):
+        eff = kb.get_effect()
+        assert eff["effect_name"] == "marquee"
+        assert eff["color_name"] == "red"
+        
+    with patch.object(kb, "_send_feature") as mock_send:
+        kb.set_effect(1, 2, 100, 3, 0)
+        mock_send.assert_called_once()
+        
+    with patch.object(kb, "_get_feature", return_value=[0, 0, 0, 0x01]):
+        mode = kb.get_keyboard_mode()
+        assert mode["mode"] == 1
+        
+    with patch.object(kb, "_send_feature") as mock_send:
+        kb.reset()
+        kb.set_keyboard_mode(1)
+        kb.raw_set(0x80)
+        
+    with patch.object(kb, "_get_feature", return_value=[0, 1, 2, 3, 4, 5, 6, 7, 8]):
+        assert len(kb.raw_get(0x80)) == 9
