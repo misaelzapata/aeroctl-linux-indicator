@@ -11,6 +11,10 @@ Command-line and GNOME AppIndicator tools for controlling the RGB keyboard on Gi
 
 **Inspiration:** This project is heavily inspired by the Windows-only [`wtwrp/aeroctl`](https://gitlab.com/wtwrp/aeroctl) project. It aims to provide a native, lightweight, and reliable alternative specifically focused on keyboard RGB control for Linux users.
 
+### Tested Models
+* **GIGABYTE AERO X16 2WH** (Aero 16)
+* *(Feel free to open a pull request to add your model if it works on your machine!)*
+
 ### Features
 
 * **CLI Tool (`aeroctl-kbd`)**: Full terminal control for RGB profiles, brightness, speed, directions, firmware queries, and power toggles.
@@ -51,7 +55,7 @@ aeroctl-kbd firmware
 # Set effects (requires effect and color)
 aeroctl-kbd set static red --brightness 100 --speed 3 --direction 0
 aeroctl-kbd set breathing blue --brightness 80
-aeroctl-kbd set rainbow white
+aeroctl-kbd set wave orange
 
 # Power controls
 aeroctl-kbd off
@@ -87,6 +91,10 @@ If you prefer to run it manually or for hacking on the code:
 Herramientas de línea de comandos e indicador de GNOME (AppIndicator) para controlar el teclado RGB de las laptops Gigabyte Aero en Linux.
 
 **Inspiración:** Este proyecto está fuertemente inspirado en el proyecto original para Windows [`wtwrp/aeroctl`](https://gitlab.com/wtwrp/aeroctl). Su objetivo es proporcionar una alternativa nativa, ligera y confiable, enfocada específicamente en el control RGB del teclado para usuarios de Linux.
+
+### Modelos Probados
+* **GIGABYTE AERO X16 2WH** (Aero 16)
+* *(¡Sientete libre de abrir un Pull Request para agregar tu modelo si te funciona!)*
 
 ### Características
 
@@ -128,7 +136,7 @@ aeroctl-kbd firmware
 # Configurar efectos (requiere el efecto y el color)
 aeroctl-kbd set static red --brightness 100 --speed 3 --direction 0
 aeroctl-kbd set breathing blue --brightness 80
-aeroctl-kbd set rainbow white
+aeroctl-kbd set wave orange
 
 # Controles de encendido/apagado
 aeroctl-kbd off
